@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 100;
+            position: relative;
+        }
+        
+        .birthday-cake {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.5));
+        }
+        
+        .title {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            color: #fffacd;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .message {
+            font-size: 1.4em;
+            margin: 15px 0;
+            padding: 0 20px;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideIn 1s ease-out;
+        }
+        
+        .highlight {
+            color: #fffacd;
+            font-weight: bold;
+            font-size: 1.5em;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .friend-name {
+            color: #ffff00;
+            font-weight: bold;
+            font-size: 2em;
+            text-shadow: 2px 2px 8px rgba(255,255,0,0.5);
+            animation: nameGlow 3s ease-in-out infinite;
+        }
+        
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            25% { transform: translateY(-15px) scale(1.1) rotate(5deg); }
+            50% { transform: translateY(-5px) scale(1.05) rotate(-5deg); }
+            75% { transform: translateY(-10px) scale(1.08) rotate(3deg); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073; }
+            to { text-shadow: 0 0 15px #fff, 0 0 25px #ff4da6, 0 0 35px #ff4da6; }
+        }
+        
+        @keyframes nameGlow {
+            0%, 100% { 
+                text-shadow: 2px 2px 8px rgba(255,255,0,0.5),
+                           0 0 20px rgba(255,255,0,0.3);
+            }
+            50% { 
+                text-shadow: 2px 2px 15px rgba(255,255,0,0.8),
+                           0 0 30px rgba(255,255,0,0.6),
+                           0 0 40px rgba(255,255,0,0.4);
+            }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg); 
+            }
+            25% { 
+                transform: translateY(-25px) translateX(10px) rotate(5deg); 
+            }
+            50% { 
+                transform: translateY(-15px) translateX(-5px) rotate(-3deg); 
+            }
+            75% { 
+                transform: translateY(-20px) translateX(5px) rotate(2deg); 
+            }
+        }
+        
+        /* Floating elements */
+        .floating {
+            position: absolute;
+            font-size: 2.5em;
+            animation: float 8s ease-in-out infinite;
+            z-index: 1;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        /* Firework particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Message bubbles */
+        .message-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            color: #ff6b6b;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 200;
+            animation: messageFloat 4s ease-in-out forwards;
+        }
+        
+        @keyframes messageFloat {
+            0% { 
+                opacity: 0;
+                transform: translateY(100px) scale(0.5);
+            }
+            20% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            80% { 
+                opacity: 1;
+                transform: translateY(-50px) scale(1);
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(-100px) scale(0.5);
+            }
+        }
+        
+        .sequence-message {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        
+        .sequence-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating birthday elements -->
+    <div class="floating" style="top: 10%; left: 5%;">🎂</div>
+    <div class="floating" style="top: 15%; right: 8%;">🎁</div>
+    <div class="floating" style="top: 25%; left: 15%;">🎈</div>
+    <div class="floating" style="bottom: 20%; right: 12%;">🎊</div>
+    <div class="floating" style="bottom: 15%; left: 8%;">🎉</div>
+    <div class="floating" style="top: 40%; right: 5%;">✨</div>
+    <div class="floating" style="bottom: 30%; left: 20%;">🥳</div>
+    <div class="floating" style="top: 20%; right: 20%;">💝</div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <div class="birthday-cake">🎂</div>
+        <h1 class="title">CHÚC MỪNG SINH NHẬT!</h1>
+        
+        <div class="message sequence-message" id="message1">
+            Chúc mừng sinh nhật <span class="friend-name">Minh Anh</span>! 🎉
+        </div>
+        
+        <div class="message sequence-message" id="message2">
+            Chúc bạn tuổi mới:
+        </div>
+        
+        <div class="message sequence-message" id="message3">
+            <span class="highlight">
+                💖 Thành công rực rỡ<br>
+                💖 Hạnh phúc tràn đầy<br>
+                💖 Sức khỏe dồi dào<br>
+                💖 Gặp nhiều may mắn
+            </span>
+        </div>
+        
+        <div class="message sequence-message" id="message4">
+            Mong mọi điều tốt đẹp nhất sẽ đến với chị!
+        </div>
+        
+        <div class="message sequence-message" id="message5">
+            🎊 <strong>Luôn vui vẻ và hạnh phúc nhé!</strong> 🎊
+        </div>
+    </div>
+
+    <script>
+        // Đổi tên người bạn ở đây
+        document.querySelector('.friend-name').textContent = 'Lê Trần Thu Trang';
+        
+        // Tạo pháo hoa đặc sắc
+        function createFirework(x, y, color) {
+            const particles = 150;
+            const angles = [];
+            const velocities = [];
+            
+            // Tạo các hướng bay ngẫu nhiên
+            for (let i = 0; i < particles; i++) {
+                angles.push(Math.random() * Math.PI * 2);
+                velocities.push(1 + Math.random() * 3);
+            }
+            
+            // Tạo các hạt pháo hoa
+            for (let i = 0; i < particles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Màu sắc ngẫu nhiên
+                const hue = color || Math.random() * 360;
+                const saturation = 80 + Math.random() * 20;
+                const lightness = 50 + Math.random() * 30;
+                
+                particle.style.backgroundColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+                particle.style.width = (3 + Math.random() * 5) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.boxShadow = `0 0 8px hsl(${hue}, ${saturation}%, ${lightness}%)`;
+                
+                document.body.appendChild(particle);
+                
+                // Animation pháo hoa
+                const angle = angles[i];
+                const velocity = velocities[i];
+                const duration = 1500 + Math.random() * 1000;
+                
+                const animation = particle.animate([
+                    { 
+                        transform: 'translate(0, 0) scale(1)',
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(${Math.cos(angle) * velocity * 100}px, ${Math.sin(angle) * velocity * 100}px) scale(0)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                animation.onfinish = () => particle.remove();
+            }
+        }
+        
+        // Tạo tin nhắn bay
+        function createFlyingMessage(text, index) {
+            setTimeout(() => {
+                const message = document.createElement('div');
+                message.className = 'message-bubble';
+                message.textContent = text;
+                
+                // Vị trí ngẫu nhiên
+                const left = 10 + Math.random() * 80;
+                message.style.left = left + '%';
+                message.style.bottom = '0%';
+                
+                document.body.appendChild(message);
+                
+                // Tự động xóa sau khi hiệu ứng kết thúc
+                setTimeout(() => message.remove(), 4000);
+            }, index * 800);
+        }
+        
+        // Hiển thị lời chúc theo trình tự
+        function showSequenceMessages() {
+            const messages = document.querySelectorAll('.sequence-message');
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    message.classList.add('show');
+                    
+                    // Tạo pháo hoa khi mỗi tin nhắn xuất hiện
+                    setTimeout(() => {
+                        createRandomFirework();
+                    }, index * 300);
+                }, index * 1500);
+            });
+        }
+        
+        // Tạo pháo hoa ngẫu nhiên
+        function createRandomFirework() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const color = Math.random() * 360;
+            createFirework(x, y, color);
+        }
+        
+        // Tạo nhiều pháo hoa liên tiếp
+        function createFireworkShow() {
+            // Pháo hoa ban đầu
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createRandomFirework(), i * 200);
+            }
+            
+            // Pháo hoa tiếp theo
+            setTimeout(() => {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => createRandomFirework(), i * 150);
+                }
+            }, 3000);
+            
+            // Pháo hoa cuối cùng
+            setTimeout(() => {
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => createRandomFirework(), i * 100);
+                }
+            }, 7000);
+        }
+        
+        // Tạo tin nhắn bay ngẫu nhiên
+        function startFlyingMessages() {
+            const flyingMessages = [
+                "🎉 Chúc mừng sinh nhật!",
+                "✨ Tuổi mới hạnh phúc!",
+                "💝 Mãi xinh đẹp nhé!",
+                "🌟 Thành công rực rỡ!",
+                "🎁 Nhiều niềm vui!",
+                "🥳 Luôn rạng rỡ!",
+                "💖 Sức khỏe dồi dào!",
+                "🎊 Mọi ước mơ thành hiện thực!"
+            ];
+            
+            flyingMessages.forEach((msg, index) => {
+                createFlyingMessage(msg, index);
+            });
+            
+            // Lặp lại tin nhắn bay
+            setInterval(() => {
+                const randomMsg = flyingMessages[Math.floor(Math.random() * flyingMessages.length)];
+                createFlyingMessage(randomMsg, 0);
+            }, 2000);
+        }
+        
+        // Bắt đầu tất cả hiệu ứng khi trang load
+        window.onload = function() {
+            // Bắt đầu trình tự tin nhắn
+            showSequenceMessages();
+            
+            // Bắt đầu show pháo hoa
+            createFireworkShow();
+            
+            // Bắt đầu tin nhắn bay
+            startFlyingMessages();
+            
+            // Tiếp tục pháo hoa định kỳ
+            setInterval(() => {
+                createRandomFirework();
+            }, 800);
+            
+            // Pháo hoa lớn định kỳ
+            setInterval(() => {
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => createRandomFirework(), i * 100);
+                }
+            }, 5000);
+        };
+    </script>
+</body>
+</html>
